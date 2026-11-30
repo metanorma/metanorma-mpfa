@@ -1,5 +1,4 @@
 require "isodoc"
-require "twitter_cldr"
 require "date"
 
 module IsoDoc
