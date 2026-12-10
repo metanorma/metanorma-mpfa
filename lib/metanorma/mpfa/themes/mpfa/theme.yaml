@@ -1,0 +1,48 @@
+# MPFA theme for the document HTML engine. Colours and fonts follow the
+# legacy MPFA HTML stylesheet (lib/isodoc/mpfa/html/htmlstyle.scss):
+# dark brown text (#301907), green accent (#9ABD48), Titillium Web.
+
+primary: "#301907"
+accent: "#9ABD48"
+accent_deep: "#47430c"
+gradient: "linear-gradient(135deg, #1e0f04 0%, #301907 55%, #47430c 100%)"
+primary_light: "#f7f7f7"
+accent_light: "#f1f7e6"
+warm: "#f36f36"
+warm_light: "#fef0ea"
+font_body: '"Titillium Web", "Helvetica Neue", Arial, sans-serif'
+font_sans: '"Titillium Web", "Helvetica Neue", Arial, sans-serif'
+font_mono: '"Space Mono", "Fira Code", monospace'
+font_url: "https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,300;0,400;0,700;1,400&family=Space+Mono:wght@400;700&display=swap"
+header_background: "linear-gradient(135deg, #1e0f04 0%, #301907 55%, #47430c 100%)"
+cover_background: "linear-gradient(175deg, #1e0f04 0%, #301907 45%, #47430c 80%, #9ABD48 100%)"
+cover_before_bg: "background: radial-gradient(ellipse at 30% 20%, rgba(154,189,72,0.18) 0%, transparent 50%)"
+cover_after_bg: "height: 3px; background: linear-gradient(90deg, transparent, #9ABD48, transparent)"
+progress_bar_color: "#9ABD48"
+note_border: "#9ABD48"
+note_bg: "#f1f7e6"
+note_color: "#47430c"
+example_border: "#301907"
+example_bg: "#f7f7f7"
+example_color: "#301907"
+admonition_border: "#f36f36"
+admonition_color: "#f36f36"
+footer_border_color: "#9ABD48"
+cover_separator_color: "rgba(154,189,72,0.3)"
+
+# Publisher metadata
+publishers:
+  - "Mandatory Provident Fund Schemes Authority"
+publisher_name: "Mandatory Provident Fund Schemes Authority"
+
+# Section ordering: the glossary sits in the preface after the
+# introduction, as the MPFA cleanup places it.
+preface_order:
+  - abstract
+  - foreword
+  - introduction
+  - terms
+  - clause
+  - acknowledgements
+  - executivesummary
+toc_filter_types: []
