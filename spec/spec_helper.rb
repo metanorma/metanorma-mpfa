@@ -9,11 +9,11 @@ require "metanorma-mpfa"
 require "metanorma/mpfa"
 require "isodoc/mpfa/html_convert"
 require "isodoc/mpfa/word_convert"
-require "metanorma/standoc/converter"
+require "metanorma-standoc"
 require "rspec/matchers"
 require "equivalent-xml"
 require "htmlentities"
-require "metanorma"
+require "metanorma-core"
 require "rexml/document"
 
 RSpec.configure do |config|

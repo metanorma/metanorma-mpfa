@@ -1,11 +1,13 @@
 require "asciidoctor"
 require "metanorma/mpfa"
-require "metanorma/standoc/converter"
+require "metanorma-standoc"
 require "isodoc/mpfa/html_convert"
 require "isodoc/mpfa/word_convert"
 require_relative "section"
 require "fileutils"
-require_relative "./validate"
+require_relative "cleanup"
+require_relative "validate"
+require_relative "log"
 
 module Metanorma
   module MPFA
@@ -60,12 +62,6 @@ module Metanorma
                                     false, "#{@filename}.doc")
         pdf_converter(node)&.convert("#{@filename}.presentation.xml", nil,
                                      false, "#{@filename}.pdf")
-      end
-
-      def validate(doc)
-        content_validate(doc)
-        schema_validate(formattedstr_strip(doc.dup),
-                        File.join(File.dirname(__FILE__), "mpfd.rng"))
       end
 
       def style(_n, _t)
