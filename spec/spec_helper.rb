@@ -156,6 +156,11 @@ WORD_FTR = <<~"FTR".freeze
   </body>
 FTR
 
+# HtmlConvert and WordConvert render Presentation XML, not Semantic XML
+def present(xml)
+  IsoDoc::MPFA::PresentationXMLConvert.new({}).convert("test", xml, true)
+end
+
 def mock_pdf
   allow(::Mn2pdf).to receive(:convert) do |url, output,|
     FileUtils.cp(url.gsub(/"/, ""), output.gsub(/"/, ""))

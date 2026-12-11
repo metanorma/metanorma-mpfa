@@ -24,19 +24,9 @@ module Metanorma
         "Mandatory Provident Fund Schemes Authority"
       end
 
-      def metadata_committee(node, xml)
-        return unless node.attr("committee")
-
-        xml.editorialgroup do |a|
-          a.committee node.attr("committee"),
-                      **attr_code(type: node.attr("committee-type"))
-          i = 2
-          while node.attr("committee_#{i}")
-            a.committee node.attr("committee_#{i}"),
-                        **attr_code(type: node.attr("committee-type_#{i}"))
-            i += 1
-          end
-        end
+      # Standoc reads :committee:, :committee-type:, :committee_2: and so on
+      def metadata_committee_types(_node)
+        %w(committee)
       end
 
       def metadata_id(node, xml)

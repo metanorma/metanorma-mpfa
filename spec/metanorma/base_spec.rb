@@ -12,9 +12,53 @@ RSpec.describe Metanorma::MPFA do
     INPUT
 
     output = xmlpp(<<~"OUTPUT")
-      #{BLANK_HDR}
-      <sections/>
-      </mpfd-standard>
+      <?xml version='1.0' encoding='UTF-8'?>
+      <metanorma xmlns='https://www.metanorma.org/ns/standoc' type='semantic' version='#{Metanorma::MPFA::VERSION}' schema-version='v2.3.0' flavor='mpfa'>
+        <bibdata type='standard'>
+          <title language='en' type='main'>Document title</title>
+          <contributor>
+            <role type='author'/>
+            <organization>
+              <name>Mandatory Provident Fund Schemes Authority</name>
+            </organization>
+          </contributor>
+          <contributor>
+            <role type='publisher'/>
+            <organization>
+              <name>Mandatory Provident Fund Schemes Authority</name>
+            </organization>
+          </contributor>
+          <language>en</language>
+          <script>Latn</script>
+          <status>
+            <stage>published</stage>
+          </status>
+          <copyright>
+            <from>#{Time.new.year}</from>
+            <owner>
+              <organization>
+                <name>Mandatory Provident Fund Schemes Authority</name>
+              </organization>
+            </owner>
+          </copyright>
+          <ext>
+            <doctype>standard</doctype>
+            <flavor>mpfa</flavor>
+          </ext>
+        </bibdata>
+        <metanorma-extension>
+          <semantic-metadata>
+            <stage-published>true</stage-published>
+          </semantic-metadata>
+          <presentation-metadata>
+            <toc-heading-levels>2</toc-heading-levels>
+            <html-toc-heading-levels>2</html-toc-heading-levels>
+            <doc-toc-heading-levels>2</doc-toc-heading-levels>
+            <pdf-toc-heading-levels>2</pdf-toc-heading-levels>
+          </presentation-metadata>
+        </metanorma-extension>
+        <sections> </sections>
+      </metanorma>
     OUTPUT
 
     expect(xmlpp(Asciidoctor.convert(input, backend: :mpfa, header_footer: true))).to be_equivalent_to output
@@ -29,9 +73,53 @@ RSpec.describe Metanorma::MPFA do
     INPUT
 
     output = xmlpp(<<~"OUTPUT")
-      #{BLANK_HDR}
-      <sections/>
-      </mpfd-standard>
+      <?xml version='1.0' encoding='UTF-8'?>
+      <metanorma xmlns='https://www.metanorma.org/ns/standoc' type='semantic' version='#{Metanorma::MPFA::VERSION}' schema-version='v2.3.0' flavor='mpfa'>
+        <bibdata type='standard'>
+          <title language='en' type='main'>Document title</title>
+          <contributor>
+            <role type='author'/>
+            <organization>
+              <name>Mandatory Provident Fund Schemes Authority</name>
+            </organization>
+          </contributor>
+          <contributor>
+            <role type='publisher'/>
+            <organization>
+              <name>Mandatory Provident Fund Schemes Authority</name>
+            </organization>
+          </contributor>
+          <language>en</language>
+          <script>Latn</script>
+          <status>
+            <stage>published</stage>
+          </status>
+          <copyright>
+            <from>#{Time.new.year}</from>
+            <owner>
+              <organization>
+                <name>Mandatory Provident Fund Schemes Authority</name>
+              </organization>
+            </owner>
+          </copyright>
+          <ext>
+            <doctype>standard</doctype>
+            <flavor>mpfa</flavor>
+          </ext>
+        </bibdata>
+        <metanorma-extension>
+          <semantic-metadata>
+            <stage-published>true</stage-published>
+          </semantic-metadata>
+          <presentation-metadata>
+            <toc-heading-levels>2</toc-heading-levels>
+            <html-toc-heading-levels>2</html-toc-heading-levels>
+            <doc-toc-heading-levels>2</doc-toc-heading-levels>
+            <pdf-toc-heading-levels>2</pdf-toc-heading-levels>
+          </presentation-metadata>
+        </metanorma-extension>
+        <sections> </sections>
+      </metanorma>
     OUTPUT
 
     expect(xmlpp(Asciidoctor.convert(input, backend: :mpfa, header_footer: true))).to be_equivalent_to output
@@ -73,29 +161,69 @@ RSpec.describe Metanorma::MPFA do
     INPUT
 
     output = xmlpp(<<~"OUTPUT")
-      <?xml version="1.0" encoding="UTF-8"?>
-      <mpfd-standard xmlns="https://www.metanorma.org/ns/mpfd" type="semantic" version="#{Metanorma::MPFA::VERSION}">
-        <bibdata type="standard">
-          <title language="en" format="text/plain">Main Title</title>
+      <?xml version='1.0' encoding='UTF-8'?>
+      <metanorma xmlns='https://www.metanorma.org/ns/standoc' type='semantic' version='#{Metanorma::MPFA::VERSION}' schema-version='v2.3.0' flavor='mpfa'>
+        <bibdata type='standard'>
+          <title language='en' type='main'>Main Title</title>
           <docidentifier>1000</docidentifier>
           <docnumber>1000</docnumber>
+          <docnumber>1000</docnumber>
+          <date type='updated'>
+            <on>2000-01-01</on>
+          </date>
+          <contributor>
+            <role type='author'/>
+            <organization>
+              <name>Mandatory Provident Fund Schemes Authority</name>
+            </organization>
+          </contributor>
+          <contributor>
+            <role type='author'>
+              <description>committee</description>
+            </role>
+            <organization>
+              <name>Mandatory Provident Fund Schemes Authority</name>
+              <subdivision type='Committee' subtype='A'>
+                <name>TC</name>
+                <identifier>A 1</identifier>
+                <identifier type='full'>A 1</identifier>
+              </subdivision>
+            </organization>
+          </contributor>
+          <contributor>
+            <role type='author'>
+              <description>committee</description>
+            </role>
+            <organization>
+              <name>Mandatory Provident Fund Schemes Authority</name>
+              <subdivision type='Committee' subtype='B'>
+                <name>TC2</name>
+                <identifier>B 2</identifier>
+                <identifier type='full'>B 2</identifier>
+              </subdivision>
+            </organization>
+          </contributor>
+          <contributor>
+            <role type='author'>
+              <description>committee</description>
+            </role>
+            <organization>
+              <name>Mandatory Provident Fund Schemes Authority</name>
+              <subdivision type='Committee' subtype='C'>
+                <name>TC3</name>
+                <identifier>C 2</identifier>
+                <identifier type='full'>C 2</identifier>
+              </subdivision>
+            </organization>
+          </contributor>
+          <contributor>
+            <role type='publisher'/>
+            <organization>
+              <name>Mandatory Provident Fund Schemes Authority</name>
+            </organization>
+          </contributor>
           <edition>2</edition>
-          <version>
-            <revision-date>2000-01-01</revision-date>
-            <draft>3.4</draft>
-          </version>
-          <contributor>
-            <role type="author"/>
-            <organization>
-              <name>Mandatory Provident Fund Schemes Authority</name>
-            </organization>
-          </contributor>
-          <contributor>
-            <role type="publisher"/>
-            <organization>
-              <name>Mandatory Provident Fund Schemes Authority</name>
-            </organization>
-          </contributor>
+          <version>3.4</version>
           <language>en</language>
           <script>Latn</script>
           <status>
@@ -106,21 +234,28 @@ RSpec.describe Metanorma::MPFA do
             <from>2001</from>
             <owner>
               <organization>
-              <name>Mandatory Provident Fund Schemes Authority</name>
+                <name>Mandatory Provident Fund Schemes Authority</name>
               </organization>
             </owner>
           </copyright>
           <ext>
-          <doctype>standard</doctype>
-          <editorialgroup>
-            <committee type="A">TC</committee>
-            <committee type="B">TC2</committee>
-            <committee type="C">TC3</committee>
-          </editorialgroup>
+            <doctype>standard</doctype>
+            <flavor>mpfa</flavor>
           </ext>
         </bibdata>
-        <sections/>
-      </mpfd-standard>
+        <metanorma-extension>
+          <semantic-metadata>
+            <stage-published>false</stage-published>
+          </semantic-metadata>
+          <presentation-metadata>
+            <toc-heading-levels>2</toc-heading-levels>
+            <html-toc-heading-levels>2</html-toc-heading-levels>
+            <doc-toc-heading-levels>2</doc-toc-heading-levels>
+            <pdf-toc-heading-levels>2</pdf-toc-heading-levels>
+          </presentation-metadata>
+        </metanorma-extension>
+        <sections> </sections>
+      </metanorma>
     OUTPUT
 
     expect(xmlpp(Asciidoctor
@@ -142,41 +277,56 @@ RSpec.describe Metanorma::MPFA do
     INPUT
 
     output = xmlpp(<<~"OUTPUT")
-      <?xml version="1.0" encoding="UTF-8"?>
-      <mpfd-standard xmlns="https://www.metanorma.org/ns/mpfd" type="semantic" version="#{Metanorma::MPFA::VERSION}">
-        <bibdata type="standard">
-          <title language="en" format="text/plain">Main Title</title>
+      <?xml version='1.0' encoding='UTF-8'?>
+      <metanorma xmlns='https://www.metanorma.org/ns/standoc' type='semantic' version='#{Metanorma::MPFA::VERSION}' schema-version='v2.3.0' flavor='mpfa'>
+        <bibdata type='standard'>
+          <title language='en' type='main'>Main Title</title>
           <docidentifier>1000</docidentifier>
           <docnumber>1000</docnumber>
+          <docnumber>1000</docnumber>
           <contributor>
-            <role type="author"/>
+            <role type='author'/>
             <organization>
               <name>Mandatory Provident Fund Schemes Authority</name>
             </organization>
           </contributor>
           <contributor>
-            <role type="publisher"/>
+            <role type='publisher'/>
             <organization>
               <name>Mandatory Provident Fund Schemes Authority</name>
             </organization>
           </contributor>
           <language>en</language>
           <script>Latn</script>
-          <status><stage>working-draft</stage></status>
+          <status>
+            <stage>working-draft</stage>
+          </status>
           <copyright>
-            <from>#{Date.today.year}</from>
+            <from>#{Time.new.year}</from>
             <owner>
               <organization>
-              <name>Mandatory Provident Fund Schemes Authority</name>
+                <name>Mandatory Provident Fund Schemes Authority</name>
               </organization>
             </owner>
           </copyright>
           <ext>
-          <doctype>standard</doctype>
+            <doctype>standard</doctype>
+            <flavor>mpfa</flavor>
           </ext>
         </bibdata>
-        <sections/>
-      </mpfd-standard>
+        <metanorma-extension>
+          <semantic-metadata>
+            <stage-published>false</stage-published>
+          </semantic-metadata>
+          <presentation-metadata>
+            <toc-heading-levels>2</toc-heading-levels>
+            <html-toc-heading-levels>2</html-toc-heading-levels>
+            <doc-toc-heading-levels>2</doc-toc-heading-levels>
+            <pdf-toc-heading-levels>2</pdf-toc-heading-levels>
+          </presentation-metadata>
+        </metanorma-extension>
+        <sections> </sections>
+      </metanorma>
     OUTPUT
 
     expect(xmlpp(Asciidoctor
@@ -193,15 +343,63 @@ RSpec.describe Metanorma::MPFA do
     INPUT
 
     output = xmlpp(<<~"OUTPUT")
-      #{BLANK_HDR}
-      <preface><foreword id="_" obligation="informative">
-      <title>Foreword</title>
-      <p id="_">This is a preamble</p>
-      </foreword></preface><sections>
-      <clause id="_" obligation="normative">
-      <title>Section 1</title>
-      </clause></sections>
-      </mpfd-standard>
+      <?xml version='1.0' encoding='UTF-8'?>
+      <metanorma xmlns='https://www.metanorma.org/ns/standoc' type='semantic' version='#{Metanorma::MPFA::VERSION}' schema-version='v2.3.0' flavor='mpfa'>
+        <bibdata type='standard'>
+          <title language='en' type='main'>Document title</title>
+          <contributor>
+            <role type='author'/>
+            <organization>
+              <name>Mandatory Provident Fund Schemes Authority</name>
+            </organization>
+          </contributor>
+          <contributor>
+            <role type='publisher'/>
+            <organization>
+              <name>Mandatory Provident Fund Schemes Authority</name>
+            </organization>
+          </contributor>
+          <language>en</language>
+          <script>Latn</script>
+          <status>
+            <stage>published</stage>
+          </status>
+          <copyright>
+            <from>#{Time.new.year}</from>
+            <owner>
+              <organization>
+                <name>Mandatory Provident Fund Schemes Authority</name>
+              </organization>
+            </owner>
+          </copyright>
+          <ext>
+            <doctype>standard</doctype>
+            <flavor>mpfa</flavor>
+          </ext>
+        </bibdata>
+        <metanorma-extension>
+          <semantic-metadata>
+            <stage-published>true</stage-published>
+          </semantic-metadata>
+          <presentation-metadata>
+            <toc-heading-levels>2</toc-heading-levels>
+            <html-toc-heading-levels>2</html-toc-heading-levels>
+            <doc-toc-heading-levels>2</doc-toc-heading-levels>
+            <pdf-toc-heading-levels>2</pdf-toc-heading-levels>
+          </presentation-metadata>
+        </metanorma-extension>
+        <preface>
+          <foreword id='_' obligation='informative'>
+            <title id='_'>Foreword</title>
+            <p id='_'>This is a preamble</p>
+          </foreword>
+        </preface>
+        <sections>
+          <clause id='_' obligation='normative'>
+            <title id='_'>Section 1</title>
+          </clause>
+        </sections>
+      </metanorma>
     OUTPUT
 
     expect(xmlpp(strip_guid(Asciidoctor.convert(input, backend: :mpfa, header_footer: true))))
@@ -262,9 +460,9 @@ RSpec.describe Metanorma::MPFA do
     Asciidoctor.convert(input, backend: :mpfa, header_footer: true)
 
     html = File.read("test.html", encoding: "utf-8")
-    expect(html).to match(%r[\bpre[^{]+\{[^{]+font-family: Andale Mono;]m)
-    expect(html).to match(%r[ div[^{]+\{[^}]+font-family: Zapf Chancery;]m)
-    expect(html).to match(%r[h1, h2, h3, h4, h5, h6 \{[^}]+font-family: Comic Sans;]m)
+    expect(html).to match(%r[\bpre[^{]+\{[^{]+font-family: "Andale Mono";]m)
+    expect(html).to match(%r[ div[^{]+\{[^}]+font-family: "Zapf Chancery";]m)
+    expect(html).to match(%r[h1, h2, h3, h4, h5, h6 \{[^}]+font-family: "Comic Sans";]m)
   end
 
   it "processes inline_quoted formatting" do
@@ -285,49 +483,91 @@ RSpec.describe Metanorma::MPFA do
     INPUT
 
     output = xmlpp(<<~"OUTPUT")
-      #{BLANK_HDR}
-      <sections>
-        <p id="_"><em>emphasis</em>
-          <strong>strong</strong>
-          <tt>monospace</tt>
-          “double quote”
-          ‘single quote’
-          super<sup>script</sup>
-          sub<sub>script</sub>
-          <stem type="MathML">
-            <math xmlns="http://www.w3.org/1998/Math/MathML">
-              <msub>
-                <mrow>
+      <?xml version='1.0' encoding='UTF-8'?>
+      <metanorma xmlns='https://www.metanorma.org/ns/standoc' type='semantic' version='#{Metanorma::MPFA::VERSION}' schema-version='v2.3.0' flavor='mpfa'>
+        <bibdata type='standard'>
+          <title language='en' type='main'>Document title</title>
+          <contributor>
+            <role type='author'/>
+            <organization>
+              <name>Mandatory Provident Fund Schemes Authority</name>
+            </organization>
+          </contributor>
+          <contributor>
+            <role type='publisher'/>
+            <organization>
+              <name>Mandatory Provident Fund Schemes Authority</name>
+            </organization>
+          </contributor>
+          <language>en</language>
+          <script>Latn</script>
+          <status>
+            <stage>published</stage>
+          </status>
+          <copyright>
+            <from>#{Time.new.year}</from>
+            <owner>
+              <organization>
+                <name>Mandatory Provident Fund Schemes Authority</name>
+              </organization>
+            </owner>
+          </copyright>
+          <ext>
+            <doctype>standard</doctype>
+            <flavor>mpfa</flavor>
+          </ext>
+        </bibdata>
+        <metanorma-extension>
+          <semantic-metadata>
+            <stage-published>true</stage-published>
+          </semantic-metadata>
+          <presentation-metadata>
+            <toc-heading-levels>2</toc-heading-levels>
+            <html-toc-heading-levels>2</html-toc-heading-levels>
+            <doc-toc-heading-levels>2</doc-toc-heading-levels>
+            <pdf-toc-heading-levels>2</pdf-toc-heading-levels>
+          </presentation-metadata>
+        </metanorma-extension>
+        <sections>
+          <p id='_'>
+            <em>emphasis</em>
+            <strong>strong</strong>
+            <tt>monospace</tt>
+             “double quote” ‘single quote’ super
+            <sup>script</sup>
+             sub
+            <sub>script</sub>
+            <stem block='false' type='MathML'>
+              <math xmlns='http://www.w3.org/1998/Math/MathML' displaystyle='false'>
+                <msub>
                   <mi>a</mi>
-                </mrow>
-                <mrow>
                   <mn>90</mn>
-                </mrow>
-              </msub>
-            </math>
-          </stem>
-          <stem type="MathML">
-            <math xmlns="http://www.w3.org/1998/Math/MathML">
-              <msub>
-                <mrow>
+                </msub>
+              </math>
+              <asciimath>a_90</asciimath>
+            </stem>
+            <stem block='false' type='MathML'>
+              <math xmlns='http://www.w3.org/1998/Math/MathML'>
+                <msub>
                   <mrow>
-                    <mi mathvariant="bold-italic">F</mi>
+                    <mrow>
+                      <mi mathvariant='bold-italic'>F</mi>
+                    </mrow>
                   </mrow>
-                </mrow>
-                <mrow>
                   <mrow>
-                    <mi mathvariant="bold-italic">Α</mi>
+                    <mrow>
+                      <mi mathvariant='bold-italic'>Α</mi>
+                    </mrow>
                   </mrow>
-                </mrow>
-              </msub>
-            </math>
-          </stem>
-          <keyword>keyword</keyword>
-          <strike>strike</strike>
-          <smallcap>smallcap</smallcap>
-        </p>
-      </sections>
-      </mpfd-standard>
+                </msub>
+              </math>
+            </stem>
+            <keyword>keyword</keyword>
+            <strike>strike</strike>
+            <smallcap>smallcap</smallcap>
+          </p>
+        </sections>
+      </metanorma>
     OUTPUT
 
     expect(xmlpp(strip_guid(Asciidoctor.convert(input, backend: :mpfa, header_footer: true))))
@@ -348,19 +588,63 @@ RSpec.describe Metanorma::MPFA do
       == Guidance
       Guidance
     INPUT
-      #{BLANK_HDR}
-      <sections>
-        <clause id='_' obligation='normative'>
-          <title>Section</title>
-          <p id='_'>Section</p>
-          <p id='_'>Text</p>
-          <clause id='_' guidance='true' obligation='normative'>
-            <title>Guidance</title>
-            <p id='_'>Guidance</p>
+      <?xml version='1.0' encoding='UTF-8'?>
+      <metanorma xmlns='https://www.metanorma.org/ns/standoc' type='semantic' version='#{Metanorma::MPFA::VERSION}' schema-version='v2.3.0' flavor='mpfa'>
+        <bibdata type='standard'>
+          <title language='en' type='main'>Document title</title>
+          <contributor>
+            <role type='author'/>
+            <organization>
+              <name>Mandatory Provident Fund Schemes Authority</name>
+            </organization>
+          </contributor>
+          <contributor>
+            <role type='publisher'/>
+            <organization>
+              <name>Mandatory Provident Fund Schemes Authority</name>
+            </organization>
+          </contributor>
+          <language>en</language>
+          <script>Latn</script>
+          <status>
+            <stage>published</stage>
+          </status>
+          <copyright>
+            <from>#{Time.new.year}</from>
+            <owner>
+              <organization>
+                <name>Mandatory Provident Fund Schemes Authority</name>
+              </organization>
+            </owner>
+          </copyright>
+          <ext>
+            <doctype>standard</doctype>
+            <flavor>mpfa</flavor>
+          </ext>
+        </bibdata>
+        <metanorma-extension>
+          <semantic-metadata>
+            <stage-published>true</stage-published>
+          </semantic-metadata>
+          <presentation-metadata>
+            <toc-heading-levels>2</toc-heading-levels>
+            <html-toc-heading-levels>2</html-toc-heading-levels>
+            <doc-toc-heading-levels>2</doc-toc-heading-levels>
+            <pdf-toc-heading-levels>2</pdf-toc-heading-levels>
+          </presentation-metadata>
+        </metanorma-extension>
+        <sections>
+          <clause id='_' obligation='normative'>
+            <title id='_'>Section</title>
+            <p id='_'>Section</p>
+            <p id='_'>Text</p>
+            <clause id='_' guidance='true' obligation='normative'>
+              <title id='_'>Guidance</title>
+              <p id='_'>Guidance</p>
+            </clause>
           </clause>
-        </clause>
-      </sections>
-      </mpfd-standard>
+        </sections>
+      </metanorma>
     OUTPUT
   end
 
@@ -411,79 +695,129 @@ RSpec.describe Metanorma::MPFA do
       bibliography
 
     INPUT
-      #{BLANK_HDR}
-      <preface>
-        <foreword id="_" obligation="informative">
-          <title>Foreword</title>
-          <p id="_">Foreword</p>
-        </foreword>
-        <introduction id="_" obligation="informative">
-          <title>Introduction</title>
-          <p id="_">Introduction</p>
-        </introduction>
-        <clause id="_" obligation="normative">
-          <title>Glossary</title>
-          <terms id="_" obligation="normative">
-            <title>Subglossary</title>
-            <term id="term-Term">
-              <preferred><expression><name>Term</name></expression></preferred>
-              <definition>
-            <verbal-definition><p id="_">Definition</p></verbal-definition>
-              </definition>
-            </term>
-          </terms>
-        </clause>
-        <clause id="_" obligation="informative">
-          <title>Prefatory</title>
-        </clause>
-        <acknowledgements id='_' obligation='informative'>
-          <title>Acknowledgements</title>
-        </acknowledgements>
-      </preface>
-      <sections>
-      <definitions id="_" obligation="normative" type="symbols">
-        <title>Symbols</title>
-          <dl id="_">
-          <dt id='symbol-x'>x</dt>
-          <dd>
-            <p id="_">y</p>
-          </dd>
-        </dl>
-      </definitions>
-      <clause id="_" obligation="normative">
-        <title>Clause</title>
-        <clause id="_" obligation="normative">
-          <title>Introduction</title>
-          <p id="_">Clause Introduction</p>
-        </clause>
-        <clause id="_" obligation="normative">
-          <title>Section</title>
-          <p id="_">Section</p>
-          <clause id="_" guidance="true" obligation="normative">
-            <title>Guidance</title>
-            <p id="_">Guidance</p>
+      <?xml version='1.0' encoding='UTF-8'?>
+      <metanorma xmlns='https://www.metanorma.org/ns/standoc' type='semantic' version='#{Metanorma::MPFA::VERSION}' schema-version='v2.3.0' flavor='mpfa'>
+        <bibdata type='standard'>
+          <title language='en' type='main'>Document title</title>
+          <contributor>
+            <role type='author'/>
+            <organization>
+              <name>Mandatory Provident Fund Schemes Authority</name>
+            </organization>
+          </contributor>
+          <contributor>
+            <role type='publisher'/>
+            <organization>
+              <name>Mandatory Provident Fund Schemes Authority</name>
+            </organization>
+          </contributor>
+          <language>en</language>
+          <script>Latn</script>
+          <status>
+            <stage>published</stage>
+          </status>
+          <copyright>
+            <from>#{Time.new.year}</from>
+            <owner>
+              <organization>
+                <name>Mandatory Provident Fund Schemes Authority</name>
+              </organization>
+            </owner>
+          </copyright>
+          <ext>
+            <doctype>standard</doctype>
+            <flavor>mpfa</flavor>
+          </ext>
+        </bibdata>
+        <metanorma-extension>
+          <semantic-metadata>
+            <stage-published>true</stage-published>
+          </semantic-metadata>
+          <presentation-metadata>
+            <toc-heading-levels>2</toc-heading-levels>
+            <html-toc-heading-levels>2</html-toc-heading-levels>
+            <doc-toc-heading-levels>2</doc-toc-heading-levels>
+            <pdf-toc-heading-levels>2</pdf-toc-heading-levels>
+          </presentation-metadata>
+        </metanorma-extension>
+        <preface>
+          <foreword id='_' obligation='informative'>
+            <title id='_'>Foreword</title>
+            <p id='_'>Foreword</p>
+          </foreword>
+          <introduction id='_' obligation='informative'>
+            <title id='_'>Introduction</title>
+            <p id='_'>Introduction</p>
+          </introduction>
+          <clause id='_' obligation='normative' type='terms'>
+            <title id='_'>Glossary</title>
+            <terms id='_' obligation='normative'>
+              <title id='_'>Subglossary</title>
+              <term id='_' anchor='term-Term'>
+                <preferred>
+                  <expression>
+                    <name>Term</name>
+                  </expression>
+                </preferred>
+                <definition id='_'>
+                  <verbal-definition id='_'>
+                    <p id='_'>Definition</p>
+                  </verbal-definition>
+                </definition>
+              </term>
+            </terms>
           </clause>
-        </clause>
-        <clause id="_" container="true" obligation="normative">
-          <title>Container</title>
-          <p id="_">Container</p>
-        </clause>
-      </clause>
-      </sections>
-      <annex id="_" obligation="normative">
-        <title>Appendix 1</title>
-        <p id="_">Appendix</p>
-      </annex>
-      <bibliography>
-        <clause id="_" obligation="informative">
-          <title>Bibliography</title>
-          <references id="_" obligation="informative" normative="false">
-            <title>Subbibliography</title>
-            <p id="_">bibliography</p>
-          </references>
-        </clause>
-      </bibliography>
-      </mpfd-standard>
+          <clause id='_' obligation='informative'>
+            <title id='_'>Prefatory</title>
+          </clause>
+        </preface>
+        <sections>
+          <definitions id='_' type='symbols' obligation='normative'>
+            <title id='_'>Symbols</title>
+            <dl id='_'>
+              <dt anchor='symbol-x' id='_'>x</dt>
+              <dd id='_'>
+                <p id='_'>y</p>
+              </dd>
+            </dl>
+          </definitions>
+          <clause id='_' obligation='normative'>
+            <title id='_'>Acknowledgements</title>
+          </clause>
+          <clause id='_' obligation='normative'>
+            <title id='_'>Clause</title>
+            <clause id='_' obligation='normative'>
+              <title id='_'>Introduction</title>
+              <p id='_'>Clause Introduction</p>
+            </clause>
+            <clause id='_' obligation='normative'>
+              <title id='_'>Section</title>
+              <p id='_'>Section</p>
+              <clause id='_' guidance='true' obligation='normative'>
+                <title id='_'>Guidance</title>
+                <p id='_'>Guidance</p>
+              </clause>
+            </clause>
+            <clause id='_' container='true' obligation='normative'>
+              <title id='_'>Container</title>
+              <p id='_'>Container</p>
+            </clause>
+          </clause>
+        </sections>
+        <annex id='_' obligation='normative'>
+          <title id='_'>Appendix 1</title>
+          <p id='_'>Appendix</p>
+        </annex>
+        <bibliography>
+          <clause id='_' obligation='informative'>
+            <title id='_'>Bibliography</title>
+            <references id='_' normative='false' obligation='informative'>
+              <title id='_'>Subbibliography</title>
+              <p id='_'>bibliography</p>
+            </references>
+          </clause>
+        </bibliography>
+      </metanorma>
     OUTPUT
   end
 
@@ -508,42 +842,87 @@ RSpec.describe Metanorma::MPFA do
       bibliography
 
     INPUT
-      #{BLANK_HDR}
-      <preface>
-        <foreword id="_" obligation="informative">
-          <title>Foreword</title>
-          <p id="_">Foreword</p>
-        </foreword>
-        <introduction id="_" obligation="informative">
-          <title>Introduction</title>
-          <p id="_">Introduction</p>
-        </introduction>
-        <terms id="_" obligation="normative">
-          <title>Glossary</title>
-          <term id="term-Term">
-                  <preferred>
-          <expression>
-            <name>Term</name>
-          </expression>
-        </preferred>
-            <definition>
-            <verbal-definition><p id="_">Definition</p></verbal-definition>
-            </definition>
-          </term>
-        </terms>
-        <clause id="_" obligation="informative">
-          <title>Prefatory</title>
-        </clause>
-      </preface>
-      <sections>
-      </sections>
-      <bibliography>
-        <references id="_" obligation="informative" normative="false">
-          <title>Bibliography</title>
-          <p id="_">bibliography</p>
-        </references>
-      </bibliography>
-      </mpfd-standard>
+      <?xml version='1.0' encoding='UTF-8'?>
+      <metanorma xmlns='https://www.metanorma.org/ns/standoc' type='semantic' version='#{Metanorma::MPFA::VERSION}' schema-version='v2.3.0' flavor='mpfa'>
+        <bibdata type='standard'>
+          <title language='en' type='main'>Document title</title>
+          <contributor>
+            <role type='author'/>
+            <organization>
+              <name>Mandatory Provident Fund Schemes Authority</name>
+            </organization>
+          </contributor>
+          <contributor>
+            <role type='publisher'/>
+            <organization>
+              <name>Mandatory Provident Fund Schemes Authority</name>
+            </organization>
+          </contributor>
+          <language>en</language>
+          <script>Latn</script>
+          <status>
+            <stage>published</stage>
+          </status>
+          <copyright>
+            <from>#{Time.new.year}</from>
+            <owner>
+              <organization>
+                <name>Mandatory Provident Fund Schemes Authority</name>
+              </organization>
+            </owner>
+          </copyright>
+          <ext>
+            <doctype>standard</doctype>
+            <flavor>mpfa</flavor>
+          </ext>
+        </bibdata>
+        <metanorma-extension>
+          <semantic-metadata>
+            <stage-published>true</stage-published>
+          </semantic-metadata>
+          <presentation-metadata>
+            <toc-heading-levels>2</toc-heading-levels>
+            <html-toc-heading-levels>2</html-toc-heading-levels>
+            <doc-toc-heading-levels>2</doc-toc-heading-levels>
+            <pdf-toc-heading-levels>2</pdf-toc-heading-levels>
+          </presentation-metadata>
+        </metanorma-extension>
+        <preface>
+          <foreword id='_' obligation='informative'>
+            <title id='_'>Foreword</title>
+            <p id='_'>Foreword</p>
+          </foreword>
+          <introduction id='_' obligation='informative'>
+            <title id='_'>Introduction</title>
+            <p id='_'>Introduction</p>
+          </introduction>
+          <terms id='_' obligation='normative'>
+            <title id='_'>Glossary</title>
+            <term id='_' anchor='term-Term'>
+              <preferred>
+                <expression>
+                  <name>Term</name>
+                </expression>
+              </preferred>
+              <definition id='_'>
+                <verbal-definition id='_'>
+                  <p id='_'>Definition</p>
+                </verbal-definition>
+              </definition>
+            </term>
+          </terms>
+          <clause id='_' obligation='informative'>
+            <title id='_'>Prefatory</title>
+          </clause>
+        </preface>
+        <sections> </sections>
+        <bibliography>
+          <references id='_' normative='false' obligation='informative'>
+            <title id='_'>Bibliography</title>
+            <p id='_'>bibliography</p>
+          </references>
+        </bibliography>
+      </metanorma>
     OUTPUT
   end
 end
