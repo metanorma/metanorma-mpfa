@@ -1,11 +1,13 @@
 require "asciidoctor"
 require "metanorma/mpfa"
-require "metanorma/standoc/converter"
+require "metanorma-standoc"
 require "isodoc/mpfa/html_convert"
 require "isodoc/mpfa/word_convert"
 require_relative "section"
 require "fileutils"
-require_relative "./validate"
+require_relative "cleanup"
+require_relative "validate"
+require_relative "log"
 
 module Metanorma
   module MPFA
@@ -22,19 +24,9 @@ module Metanorma
         "Mandatory Provident Fund Schemes Authority"
       end
 
-      def metadata_committee(node, xml)
-        return unless node.attr("committee")
-
-        xml.editorialgroup do |a|
-          a.committee node.attr("committee"),
-                      **attr_code(type: node.attr("committee-type"))
-          i = 2
-          while node.attr("committee_#{i}")
-            a.committee node.attr("committee_#{i}"),
-                        **attr_code(type: node.attr("committee-type_#{i}"))
-            i += 1
-          end
-        end
+      # Standoc reads :committee:, :committee-type:, :committee_2: and so on
+      def metadata_committee_types(_node)
+        %w(committee)
       end
 
       def metadata_id(node, xml)
@@ -60,12 +52,6 @@ module Metanorma
                                     false, "#{@filename}.doc")
         pdf_converter(node)&.convert("#{@filename}.presentation.xml", nil,
                                      false, "#{@filename}.pdf")
-      end
-
-      def validate(doc)
-        content_validate(doc)
-        schema_validate(formattedstr_strip(doc.dup),
-                        File.join(File.dirname(__FILE__), "mpfd.rng"))
       end
 
       def style(_n, _t)

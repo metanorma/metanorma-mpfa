@@ -4,7 +4,7 @@ require "date"
 module IsoDoc
   module MPFA
     class Metadata < IsoDoc::Metadata
-      def initialize(lang, script, labels)
+      def initialize(lang, script, locale, i18n, fonts_options = {})
         super
         here = File.dirname(__FILE__)
         set(:logo, File.expand_path(File.join(here, "html",
@@ -45,19 +45,6 @@ module IsoDoc
         when "draft-standard" then "d"
         else
           ""
-        end
-      end
-
-      def version(isoxml, _out)
-        super
-        edition = isoxml.at(ns("//bibdata/version/edition"))
-        if edition
-          set(
-            :edition,
-            edition.text.to_i.localize
-              .to_rbnf_s("SpelloutRules", "spellout-ordinal")
-              .split(/(\W)/).map(&:capitalize).join,
-          )
         end
       end
 

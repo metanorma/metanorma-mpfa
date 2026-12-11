@@ -9,11 +9,11 @@ require "metanorma-mpfa"
 require "metanorma/mpfa"
 require "isodoc/mpfa/html_convert"
 require "isodoc/mpfa/word_convert"
-require "metanorma/standoc/converter"
+require "metanorma-standoc"
 require "rspec/matchers"
 require "equivalent-xml"
 require "htmlentities"
-require "metanorma"
+require "metanorma-core"
 require "rexml/document"
 
 RSpec.configure do |config|
@@ -155,6 +155,11 @@ WORD_FTR = <<~"FTR".freeze
     </div>
   </body>
 FTR
+
+# HtmlConvert and WordConvert render Presentation XML, not Semantic XML
+def present(xml)
+  IsoDoc::MPFA::PresentationXMLConvert.new({}).convert("test", xml, true)
+end
 
 def mock_pdf
   allow(::Mn2pdf).to receive(:convert) do |url, output,|
