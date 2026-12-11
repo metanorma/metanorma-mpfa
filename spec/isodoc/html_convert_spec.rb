@@ -52,48 +52,47 @@ RSpec.describe IsoDoc::MPFA do
       </mpfd-standard>
     INPUT
 
-    output = <<~"OUTPUT"
-      {:accesseddate=>"XXX",
-      :adapteddate=>"XXX",
-      :announceddate=>"XXX",
-      :circulateddate=>"XXX",
-      :confirmeddate=>"XXX",
-      :copieddate=>"XXX",
-      :correcteddate=>"XXX",
-      :createddate=>"XXX",
-      :docnumber=>"1000",
-      :docnumeric=>"1000",
-      :doctitle=>"Main Title",
-      :doctype=>"Standard",
-      :docyear=>"2001",
-      :draft=>"3.4",
-      :draftinfo=>" (draft 3.4, 2000-01-01)",
-      :edition=>"2",
-      :implementeddate=>"XXX",
-      :issueddate=>"XXX",
-      :lang=>"en",
-      :logo=>"#{logoloc}/mpfa-logo-no-text@4x.png",
-      :obsoleteddate=>"XXX",
-      :publisheddate=>"XXX",
-      :publisher=>"Ribose",
-      :receiveddate=>"XXX",
-      :revdate=>"2000-01-01",
-      :revdate_monthyear=>"1 January 2000",
-      :script=>"Latn",
-      :stable_untildate=>"XXX",
-      :stage=>"Published",
-      :stage_display=>"Published",
-      :transmitteddate=>"XXX",
-      :unchangeddate=>"XXX",
-      :unpublished=>false,
-      :updateddate=>"XXX",
-      :vote_endeddate=>"XXX",
-      :vote_starteddate=>"XXX"}
-    OUTPUT
+    output = {
+      accesseddate: "XXX",
+      adapteddate: "XXX",
+      announceddate: "XXX",
+      circulateddate: "XXX",
+      confirmeddate: "XXX",
+      copieddate: "XXX",
+      correcteddate: "XXX",
+      createddate: "XXX",
+      docnumber: "1000",
+      docnumeric: "1000",
+      doctitle: "Main Title",
+      doctype: "Standard",
+      docyear: "2001",
+      draft: "3.4",
+      draftinfo: " (draft 3.4, 2000-01-01)",
+      edition: "2",
+      implementeddate: "XXX",
+      issueddate: "XXX",
+      lang: "en",
+      logo: File.join(logoloc, "mpfa-logo-no-text@4x.png"),
+      obsoleteddate: "XXX",
+      publisheddate: "XXX",
+      publisher: "Ribose",
+      receiveddate: "XXX",
+      revdate: "2000-01-01",
+      revdate_monthyear: "1 January 2000",
+      script: "Latn",
+      stable_untildate: "XXX",
+      stage: "Published",
+      stage_display: "Published",
+      transmitteddate: "XXX",
+      unchangeddate: "XXX",
+      unpublished: false,
+      updateddate: "XXX",
+      vote_endeddate: "XXX",
+      vote_starteddate: "XXX",
+    }
 
     docxml, = csdc.convert_init(input, "test", true)
-    expect(htmlencode(metadata(csdc.info(docxml, nil).except(:bibdata)).to_s)
-      .gsub(/, :/, ",\n:")).to be_equivalent_to output
+    expect(metadata(csdc.info(docxml, nil).except(:bibdata))).to eq(output)
   end
 
   it "processes pre" do
