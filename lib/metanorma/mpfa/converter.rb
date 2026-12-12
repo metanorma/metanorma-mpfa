@@ -1,7 +1,6 @@
 require "asciidoctor"
 require "metanorma/mpfa"
 require "metanorma-standoc"
-require "isodoc/mpfa/html_convert"
 require "isodoc/mpfa/word_convert"
 require_relative "section"
 require "fileutils"
@@ -62,8 +61,15 @@ module Metanorma
         IsoDoc::MPFA::PresentationXMLConvert.new(html_extract_attributes(node))
       end
 
+      # HTML comes from the document-model engine (metanorma-core); the old
+      # IsoDoc HTML converter is removed.
       def html_converter(node)
-        IsoDoc::MPFA::HtmlConvert.new(html_extract_attributes(node))
+        Metanorma::Core::Isodoc.create(
+          :mpfa, presxml: false, html_engine: :document,
+                lang: node&.attr("language") || "en",
+                script: (node && html_extract_attributes(node)[:script]) ||
+                  "Latn"
+        )
       end
 
       def doc_converter(node)
