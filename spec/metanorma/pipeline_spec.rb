@@ -21,7 +21,9 @@ RSpec.describe "MPFA with metanorma-standoc 3.5" do
     presxml = IsoDoc::MPFA::PresentationXMLConvert.new({})
       .convert("test", xml, true)
     expect(presxml).to include('flavor="mpfa"')
-    html = IsoDoc::MPFA::HtmlConvert.new({}).convert("test", presxml, true)
+    html = Metanorma::Core::Isodoc.create(
+      :mpfa, presxml: false, html_engine: :document, lang: "en", script: "Latn"
+    ).convert("test", presxml, true)
     expect(html).to include("MPFA scope paragraph.")
   end
 end

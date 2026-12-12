@@ -33,7 +33,11 @@ module Metanorma
       def output(isodoc_node, inname, outname, format, options={})
         case format
         when :html
-          IsoDoc::MPFA::HtmlConvert.new(options).convert(inname, isodoc_node, nil, outname)
+          Metanorma::Core::Isodoc.create(
+            :mpfa, presxml: false, html_engine: :document,
+                  lang: options[:language] || "en",
+                  script: options[:script] || "Latn"
+          ).convert(inname, isodoc_node, nil, outname)
         when :doc
           IsoDoc::MPFA::WordConvert.new(options).convert(inname, isodoc_node, nil, outname)
         when :pdf
