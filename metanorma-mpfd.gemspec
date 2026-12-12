@@ -29,7 +29,10 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = Gem::Requirement.new(">= 2.5.0")
 
   spec.add_dependency "htmlentities", "~> 4.3.4"
-  spec.add_dependency "metanorma", "~> 3.0"
+  spec.add_dependency "metanorma", "~> 3.0.1"
+  spec.add_dependency "metanorma-plugin-glossarist", "~> 0.5"
+  spec.add_dependency "metanorma-plugin-lutaml", "~> 0.7", ">= 0.7.74"
+  spec.add_dependency "metanorma-plugin-plantuml", "~> 1.0.0"
 
   spec.add_development_dependency "debug"
   spec.add_development_dependency "equivalent-xml", "~> 0.6"
